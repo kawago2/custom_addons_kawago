@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_task_kanban_quick_create_inherit" model="ir.ui.view">
+            <field name="name">project.view.task.kanban.quick.create.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.quick_create_task_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='description']" position="after">
+                    <field name="x_task_type"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="project_task_view_tree_main_base_inherit" model="ir.ui.view">
+            <field name="name">project.task.view.tree.main.base.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.project_task_view_tree_main_base"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="code" readonly="1"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="project_task_view_task_form2_inherit" model="ir.ui.view">
+            <field name="name">project.task.form.inherit.jira</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@class='oe_title pe-0']" position="replace">
+                    <div class="oe_title">
+                        <field name="code" readonly="1" class="fw-bold text-muted mb-0" style="font-size: 1.1em;"/>
+                        <field name="name" options="{'line_breaks': False}" widget="text" class="o_task_name text-truncate w-100 pe-2" placeholder="Task Title..." style="font-size: 2em; font-weight: bold;"/>
+                    </div>
+                </xpath>
+                <xpath expr="//group/group/field[@name='project_id']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record id="project_task_view_kanban_inherit" model="ir.ui.view">
+            <field name="name">project.task.kanban.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='sequence']" position="after">
+                    <field name="project_id"/>
+                    <field name="code"/>
+                    <field name="x_task_type"/>
+                </xpath>
+                <xpath expr="//div[@class='o_kanban_record_headings text-muted']/span[4]" position="after">
+                    <span t-if="record.x_task_type.raw_value" style="display: block; margin-top: 4px;">
+                        <field name="x_task_type"/>
+                    </span>
+                </xpath>
+                <xpath expr="//templates//strong[@class='o_kanban_record_title']" position="replace">
+                    <div class="o_kanban_record_headings text-muted">
+                        <strong class="o_kanban_record_title">
+                            <span class="d-block text-primary fw-bold mb-1" style="font-size: 1.5em;" t-att-class="record.active.raw_value ? '' : 'text-muted'">
+                                <field name="code"/>
+                            </span>
+                        </strong>
+                        <span class="d-block" t-att-class="record.active.raw_value ? '' : 'text-muted'">
+                            <field name="name"/>
+                        </span>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
